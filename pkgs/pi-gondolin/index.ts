@@ -48,7 +48,6 @@ import {
 
 const GUEST_WORKSPACE = "/workspace";
 const DEFAULT_GREP_LIMIT = 100;
-const GONDOLIN_IMAGE_PATH = path.join(os.homedir(), ".pi/agent/extensions/gondolin/img");
 
 // Fetch a GitHub token from the host's gh CLI.
 function getGithubToken(): string {
@@ -412,7 +411,7 @@ export default function(pi: ExtensionAPI) {
 
 		const created = await VM.create({
 			sessionLabel: `pi ${path.basename(localCwd)}`,
-			sandbox: { imagePath: GONDOLIN_IMAGE_PATH },
+			sandbox: { imagePath: "pi-gondolin" },
 			httpHooks,
 			env,
 			vfs: {

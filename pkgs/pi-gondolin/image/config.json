@@ -33,7 +33,14 @@
       {
         "src": "./gitconfig",
         "dest": "/etc/gitconfig"
+      },
+      {
+        "src": "./install-proto.sh",
+        "dest": "/usr/local/bin/install-proto.sh"
       }
+    ],
+    "commands": [
+      "sh /usr/local/bin/install-proto.sh"
     ]
   }
 }

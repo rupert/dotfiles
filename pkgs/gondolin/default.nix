@@ -1,6 +1,6 @@
 {
   buildNpmPackage,
-  nodejs_22,
+  nodejs_26,
   makeWrapper,
   lib,
   which,
@@ -23,7 +23,7 @@ buildNpmPackage {
 
   npmDepsHash = "sha256-XdKZseolWQbgzlSPX3AYG933qlqThR7wMYaKByjAKCE=";
 
-  nodejs = nodejs_22;
+  nodejs = nodejs_26;
 
   dontNpmBuild = true;
 
@@ -35,7 +35,7 @@ buildNpmPackage {
     mkdir -p $out/lib/gondolin
     cp -r node_modules $out/lib/gondolin/
 
-    makeWrapper ${nodejs_22}/bin/node $out/bin/gondolin \
+    makeWrapper ${nodejs_26}/bin/node $out/bin/gondolin \
       --add-flags "$out/lib/gondolin/node_modules/@earendil-works/gondolin/dist/bin/gondolin.js" \
       --prefix PATH : ${
         lib.makeBinPath [
