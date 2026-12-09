@@ -69,7 +69,7 @@ vim.lsp.config("emmylua_ls", {
   }
 })
 
-vim.lsp.enable({ "tsc", "nixd", "typos_lsp", "oxfmt", "emmylua_ls" })
+vim.lsp.enable({ "tsc", "nixd", "typos_lsp", "oxfmt", "oxlint", "emmylua_ls" })
 
 local lsp_group = vim.api.nvim_create_augroup("my.lsp", { clear = true })
 
