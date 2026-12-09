@@ -59,14 +59,6 @@ require("neotest").setup(
 
 require("telescope").load_extension("frecency")
 
-vim.lsp.config("eslint", {
-  settings = {
-    format = { enable = true },
-    workingDirectory = { mode = "auto" },
-    codeActionOnSave = { enable = true, mode = "problems" }
-  }
-})
-
 vim.lsp.config("emmylua_ls", {
   settings = {
     emmylua = {
@@ -77,7 +69,7 @@ vim.lsp.config("emmylua_ls", {
   }
 })
 
-vim.lsp.enable({ "tsc", "eslint", "nixd", "typos_lsp", "oxfmt", "emmylua_ls" })
+vim.lsp.enable({ "tsc", "nixd", "typos_lsp", "oxfmt", "emmylua_ls" })
 
 local lsp_group = vim.api.nvim_create_augroup("my.lsp", { clear = true })
 
@@ -88,15 +80,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
     vim.keymap.set("n", "gd", vim.lsp.buf.definition, { buffer = event.buf })
     vim.keymap.set("n", "gD", vim.lsp.buf.declaration, { buffer = event.buf })
-
-    if client.name == "eslint" then
-      vim.api.nvim_create_autocmd("BufWritePre", {
-        group = lsp_group,
-        buffer = event.buf,
-        command = "LspEslintFixAll"
-      })
-      return
-    end
 
     if client.name == "tsgo" then
       return
@@ -194,4 +177,5 @@ vim.api.nvim_create_user_command("DiffsHub", function ()
       vim.ui.open((vim.trim(result.stdout):gsub("^https://github%.com/", "https://diffshub.com/")))
     end)
   end)
-end, { desc = "Open current PR in DiffsHub" })
+end, { desc = "Open current PR in DiffsHub" }
+)
